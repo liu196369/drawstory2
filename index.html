@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>班級重要資訊佈告欄</title>
+    <!-- 引入 Tailwind CSS 進行快速排版與響應式設計 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 FontAwesome 圖示 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 引入 Google Fonts: Noto Sans TC (內文) 與 Nunito (標題英數字) -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+    
+    <script>
+        // 設定 Tailwind 自訂主題顏色 (大地色與粉彩)
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'warm-bg': '#FAF8F5',       // 溫暖的米白背景
+                        'card-bg': '#FFFFFF',       // 卡片純白
+                        'text-main': '#4A4036',     // 深咖啡色文字 (比純黑柔和)
+                        'accent-orange': '#F4A261', // 暖橘
+                        'accent-green': '#2A9D8F',  // 柔綠
+                        'accent-pink': '#E76F51',   // 玫瑰粉紅
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans TC', 'sans-serif'],
+                        heading: ['Nunito', 'Noto Sans TC', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 自訂動畫與微調設定 */
+        body {
+            background-color: #FAF8F5;
+            color: #4A4036;
+        }
+
+        .board-card {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(74, 64, 54, 0.05), 0 2px 4px -1px rgba(74, 64, 54, 0.03);
+        }
+
+        .board-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(74, 64, 54, 0.1), 0 4px 6px -2px rgba(74, 64, 54, 0.05);
+        }
+
+        /* 待辦事項打勾特效 */
+        .todo-item {
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .todo-item.completed {
+            text-decoration: line-through;
+            color: #A8A29E; /* Tailwind gray-400 */
+        }
+        .todo-item.completed i {
+            color: #A8A29E;
+        }
+    </style>
+</head>
+<body class="min-h-screen p-4 md:p-8 font-sans">
+
+    <!-- 頁首區域 -->
+    <header class="max-w-5xl mx-auto mb-10 text-center md:text-left flex flex-col md:flex-row md:items-end justify-between border-b-2 border-orange-100 pb-4">
+        <div>
+            <h1 class="text-3xl md:text-4xl font-bold text-text-main font-heading mb-2 flex items-center justify-center md:justify-start gap-3">
+                <i class="fa-solid fa-chalkboard text-accent-orange"></i>
+                班級資訊佈告欄
+            </h1>
+            <p class="text-gray-500 font-medium tracking-wide">掌握最新消息，打造溫馨的學習日常 🌻</p>
+        </div>
+        <div class="mt-4 md:mt-0 text-gray-500 font-heading bg-white px-4 py-2 rounded-full shadow-sm border border-gray-100 inline-block">
+            <i class="fa-regular fa-calendar text-accent-green mr-2"></i>
+            <span id="currentDate">載入日期中...</span>
+        </div>
+    </header>
+
+    <!-- 主要內容區塊 (Grid 排版) -->
+    <main class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- 區塊 A: 本週重要事項 (佔據較寬的版面) -->
+        <section class="board-card bg-card-bg rounded-2xl p-6 lg:col-span-2 border-t-4 border-accent-orange relative overflow-hidden">
+            <div class="absolute -right-6 -top-6 text-accent-orange opacity-10 text-8xl">
+                <i class="fa-solid fa-thumbtack"></i>
+            </div>
+            
+            <h2 class="text-2xl font-bold mb-5 flex items-center gap-2 text-accent-orange relative z-10">
+                <i class="fa-solid fa-list-check"></i> 本週重要事項
+            </h2>
+            <p class="text-sm text-gray-400 mb-4 mb-3">點擊項目可以打勾標記完成喔！</p>
+            
+            <ul id="todoList" class="space-y-3 relative z-10">
+                <li class="todo-item flex items-start gap-3 bg-orange-50/50 p-3 rounded-lg border border-orange-100 hover:bg-orange-50">
+                    <i class="fa-regular fa-square mt-1 text-accent-orange text-lg"></i>
+                    <div>
+                        <span class="font-bold block text-lg">週一：班會課座位重排</span>
+                        <span class="text-sm text-gray-500">請同學們記得將個人物品收拾好。</span>
+                    </div>
+                </li>
+                <li class="todo-item flex items-start gap-3 bg-orange-50/50 p-3 rounded-lg border border-orange-100 hover:bg-orange-50">
+                    <i class="fa-regular fa-square mt-1 text-accent-orange text-lg"></i>
+                    <div>
+                        <span class="font-bold block text-lg">週三：繳交健康檢查回條</span>
+                        <span class="text-sm text-gray-500">務必請家長簽名，交給副班長。</span>
+                    </div>
+                </li>
+                <li class="todo-item flex items-start gap-3 bg-orange-50/50 p-3 rounded-lg border border-orange-100 hover:bg-orange-50">
+                    <i class="fa-regular fa-square mt-1 text-accent-orange text-lg"></i>
+                    <div>
+                        <span class="font-bold block text-lg">週五：期中考前複習小測驗</span>
+                        <span class="text-sm text-gray-500">範圍：國文第三課至第五課。</span>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <!-- 右側欄位容器 -->
+        <div class="flex flex-col gap-6">
+            
+            <!-- 區塊 B: 學校重要連結 -->
+            <section class="board-card bg-card-bg rounded-2xl p-6 border-t-4 border-accent-pink">
+                <h2 class="text-xl font-bold mb-4 flex items-center gap-2 text-accent-pink">
+                    <i class="fa-solid fa-link"></i> 學校重要連結
+                </h2>
+                
+                <div class="grid grid-cols-2 gap-3">
+                    <a href="#" class="flex flex-col items-center justify-center bg-pink-50 hover:bg-pink-100 text-pink-700 p-3 rounded-xl transition-colors text-sm font-medium">
+                        <i class="fa-solid fa-school text-xl mb-1"></i>
+                        學校首頁
+                    </a>
+                    <a href="#" class="flex flex-col items-center justify-center bg-pink-50 hover:bg-pink-100 text-pink-700 p-3 rounded-xl transition-colors text-sm font-medium">
+                        <i class="fa-solid fa-user-check text-xl mb-1"></i>
+                        請假系統
+                    </a>
+                    <a href="#" class="flex flex-col items-center justify-center bg-pink-50 hover:bg-pink-100 text-pink-700 p-3 rounded-xl transition-colors text-sm font-medium">
+                        <i class="fa-solid fa-chart-pie text-xl mb-1"></i>
+                        成績查詢
+                    </a>
+                    <a href="#" class="flex flex-col items-center justify-center bg-pink-50 hover:bg-pink-100 text-pink-700 p-3 rounded-xl transition-colors text-sm font-medium">
+                        <i class="fa-solid fa-laptop-file text-xl mb-1"></i>
+                        數位學習
+                    </a>
+                </div>
+            </section>
+
+            <!-- 區塊 C: 國內外大事 (跑馬燈/列表) -->
+            <section class="board-card bg-card-bg rounded-2xl p-6 border-t-4 border-accent-green flex-grow">
+                <h2 class="text-xl font-bold mb-4 flex items-center gap-2 text-accent-green">
+                    <i class="fa-solid fa-earth-americas"></i> 國內外大事
+                </h2>
+                <ul class="space-y-4">
+                    <li class="flex gap-3 border-b border-gray-100 pb-3 last:border-0 last:pb-0">
+                        <div class="bg-green-100 text-accent-green rounded px-2 py-1 text-xs font-bold h-fit whitespace-nowrap">國際</div>
+                        <p class="text-sm leading-relaxed hover:text-accent-green transition-colors cursor-pointer">
+                            2026年奧運會即將登場，全球運動員齊聚一堂準備大展身手！
+                        </p>
+                    </li>
+                    <li class="flex gap-3 border-b border-gray-100 pb-3 last:border-0 last:pb-0">
+                        <div class="bg-blue-100 text-blue-600 rounded px-2 py-1 text-xs font-bold h-fit whitespace-nowrap">校園</div>
+                        <p class="text-sm leading-relaxed hover:text-blue-600 transition-colors cursor-pointer">
+                            本校獲選為「綠色校園示範學校」，下週將舉辦頒獎典禮。
+                        </p>
+                    </li>
+                    <li class="flex gap-3 border-b border-gray-100 pb-3 last:border-0 last:pb-0">
+                        <div class="bg-purple-100 text-purple-600 rounded px-2 py-1 text-xs font-bold h-fit whitespace-nowrap">科技</div>
+                        <p class="text-sm leading-relaxed hover:text-purple-600 transition-colors cursor-pointer">
+                            最新 AI 輔助學習系統上線，提供學生客製化的課後輔導資源。
+                        </p>
+                    </li>
+                </ul>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="max-w-5xl mx-auto mt-12 text-center text-sm text-gray-400 pb-6">
+        <p>Created with ♥ for our beloved class.</p>
+    </footer>
+
+    <script>
+        // 1. 處理當前日期顯示
+        function updateDate() {
+            const dateElement = document.getElementById('currentDate');
+            const today = new Date();
+            const options = { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' };
+            // 以台灣繁體中文格式顯示日期
+            dateElement.textContent = today.toLocaleDateString('zh-TW', options);
+        }
+        updateDate();
+
+        // 2. 處理待辦事項的點擊打勾互動
+        const todoItems = document.querySelectorAll('.todo-item');
+        todoItems.forEach(item => {
+            item.addEventListener('click', function() {
+                // 切換 completed 狀態
+                this.classList.toggle('completed');
+                
+                // 找到裡面的 icon
+                const icon = this.querySelector('i');
+                
+                // 替換 FontAwesome 的 icon (空方塊 <-> 打勾方塊)
+                if (this.classList.contains('completed')) {
+                    icon.classList.remove('fa-regular', 'fa-square');
+                    icon.classList.add('fa-solid', 'fa-square-check');
+                } else {
+                    icon.classList.remove('fa-solid', 'fa-square-check');
+                    icon.classList.add('fa-regular', 'fa-square');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
